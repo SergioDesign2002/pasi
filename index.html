@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASI | Content Dashboard</title>
+<style>
+:root{--forest:#244b31;--green:#3f7948;--lime:#dcebd5;--bg:#e8f0df;--ink:#253326;--muted:#667463;--line:#d3dfce;--white:#fff;--soil:#765033;--soil-dark:#5d3d27}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#dcebd3 0%,#eaf2e3 48%,#f2f5ed 100%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}
+.hidden{display:none!important}.screen{min-height:100vh}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 80% 10%,#ffffff35,transparent 40%),linear-gradient(145deg,#cfe2c6,#e8f0df)}
+.login-card{width:min(430px,100%);background:white;padding:34px;border:1px solid var(--line);border-top:8px solid var(--soil);border-radius:20px;box-shadow:0 18px 55px #183e2b20}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:48px;height:48px;display:grid;place-items:center;background:#e8f0e5;border-radius:14px;font-size:25px}.brand b{font-size:25px;letter-spacing:4px;color:var(--forest)}.brand small{display:block;font-size:10px;letter-spacing:1.7px;color:var(--muted)}
+.login-card h1{font-size:27px;line-height:1.2;margin:30px 0 7px}.muted{color:var(--muted)}.login-card p{margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 7px}input,textarea,select{width:100%;border:1px solid #d5dfd5;border-radius:10px;padding:12px;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #8eb397;outline-offset:1px}
+.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--green)}.wide{width:100%;margin-top:15px}.error{color:#a13c32;font-size:13px;margin-top:9px;min-height:20px}
+.topbar{height:76px;background:linear-gradient(105deg,var(--soil-dark),var(--soil));border-bottom:5px solid #9b744b;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #39271922}
+.topbar .brand-icon{width:42px;height:42px;background:#dcebd5}.topbar .brand b{font-size:21px;color:#fff}.topbar .brand small{color:#f0e5d8}.logout{background:#e6efdf;color:var(--forest);font-size:13px}.logout:hover{background:#fff}
+main{max-width:1120px;margin:30px auto;padding:0 20px 50px}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.welcome h1{font-size:30px;margin:0 0 4px}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;color:var(--green);font-size:11px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 16px #3153320a}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:3px;color:var(--forest)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:18px;align-items:start}.panel h2{font-size:19px;margin:0 0 4px}.panel .desc{font-size:13px;color:var(--muted);margin:0 0 18px}.field{margin-bottom:15px}
+.upload{border:2px dashed #9bb895;border-radius:13px;background:#f0f6eb;min-height:185px;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;overflow:hidden}.upload:hover{border-color:var(--green);background:#f1f7f0}.upload input{display:none}.upload .symbol{font-size:32px}.upload strong{display:block;margin:5px 0}.upload small{color:var(--muted)}#preview{max-width:100%;max-height:280px;object-fit:contain;border-radius:9px}.preview-wrap{width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.generate{width:100%;padding:14px;font-size:15px}.result-box{background:#f0f6eb;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:210px;white-space:pre-wrap;font-size:14px}.result-actions{display:flex;gap:9px;margin-top:12px}.secondary{background:#eaf1e9;color:var(--forest)}.result-actions button{flex:1}
+.notice{font-size:12px;color:var(--muted);background:#f3f6f1;border-radius:10px;padding:11px;margin-top:14px}
+.history{margin-top:18px}.history-list{display:flex;flex-wrap:wrap;gap:8px}.history-chip{font-size:12px;padding:7px 10px;border-radius:20px;background:#edf3ed;color:#35533d}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.welcome{align-items:start;flex-direction:column}.welcome h1{font-size:25px}.topbar{padding:0 16px}}
+@media(max-width:430px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{display:none}}
+</style>
+</head>
+<body>
+<section id="login" class="screen login-wrap">
+ <div class="login-card">
+  <div class="brand"><div class="brand-icon">🌾</div><div><b>PASI</b><small>AGRICULTURE · GROWTH · COMMUNITY</small></div></div>
+  <h1>Welcome to PASI Studio</h1>
+  <p class="muted">Sign in with your company access code to open the content dashboard.</p>
+  <form id="loginForm">
+   <label for="accessCode">Company access code</label>
+   <input id="accessCode" type="password" autocomplete="current-password" placeholder="Enter access code" required>
+   <button class="primary wide" type="submit">Enter dashboard →</button>
+   <div id="loginError" class="error" role="alert"></div>
+  </form>
+  <div class="notice">PASI team workspace · Authorized company use only</div>
+ </div>
+</section>
+
+<section id="dashboard" class="screen hidden">
+ <header class="topbar">
+  <div class="brand"><div class="brand-icon">🌾</div><div><b>PASI</b><small>CONTENT STUDIO</small></div></div>
+  <button class="logout" id="logout">Log out</button>
+ </header>
+ <main>
+  <div class="welcome"><div><div class="eyebrow">Company workspace</div><h1>Content dashboard</h1><div class="muted">Turn your farm photos and company updates into social media captions.</div></div><div class="eyebrow">🌱 Grow your story</div></div>
+  <div class="stats">
+   <div class="stat"><span>Workspace</span><strong>PASI</strong></div>
+   <div class="stat"><span>Post format</span><strong>Social</strong></div>
+   <div class="stat"><span>Generated this session</span><strong id="count">0</strong></div>
+  </div>
+  <div class="layout">
+   <section class="panel">
+    <h2>1. Add your farm image</h2><p class="desc">Upload a field, crop, equipment, team, or company photo.</p>
+    <label class="upload" for="imageInput" id="dropZone">
+     <div id="uploadPrompt"><div class="symbol">📷</div><strong>Click to upload an image</strong><small>PNG, JPG, WEBP · Image stays in this browser demo</small></div>
+     <div class="preview-wrap hidden" id="previewWrap"><img id="preview" alt="Selected PASI post image"><div id="fileName" class="muted" style="font-size:12px;margin-top:7px"></div></div>
+     <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+    </label>
+    <div class="field" style="margin-top:18px"><label for="imageDescription">What is shown in the image?</label><input id="imageDescription" placeholder="e.g. Tractor working in a freshly planted field"></div>
+    <h2 style="margin-top:20px">2. Add company information</h2><p class="desc">Give the caption the context it needs. Add only details you want published.</p>
+    <div class="field"><label for="details">Company message / details</label><textarea id="details" rows="4" placeholder="What is happening? What should customers know? Include accurate product, service, or event details."></textarea></div>
+    <div class="grid2">
+     <div class="field"><label for="platform">Social platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>All platforms</option></select></div>
+     <div class="field"><label for="tone">Caption tone</label><select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="exciting">Energetic</option><option value="educational">Educational</option><option value="promotional">Promotional</option></select></div>
+    </div>
+    <div class="grid2">
+     <div class="field"><label for="cta">Call to action</label><select id="cta"><option value="Follow PASI for more updates!">Follow PASI</option><option value="Contact PASI to learn more.">Contact us</option><option value="Let us know what you think in the comments!">Ask a question</option><option value="Learn more about PASI and what we do.">Learn more</option><option value="">No call to action</option></select></div>
+     <div class="field"><label for="hashtags">Hashtags (optional)</label><input id="hashtags" placeholder="#PASI #Agriculture"></div>
+    </div>
+    <button class="primary generate" id="generate">✦ Generate caption options</button>
+    <div class="notice">Demo note: this temporary version uses the image description and company details you enter to draft captions. It previews your uploaded photo, but does not yet use an AI vision service to inspect image contents automatically.</div>
+   </section>
+   <section>
+    <div class="panel">
+     <h2>3. Your generated caption</h2><p class="desc">Choose an option, edit it, then copy it for your social account.</p>
+     <div id="output" class="result-box">Your caption options will appear here after you generate a post.</div>
+     <div id="outputActions" class="result-actions hidden"><button class="primary" id="copy">Copy caption</button><button class="secondary" id="next">Next option</button></div>
+     <div id="optionLabel" class="muted" style="font-size:12px;margin-top:10px"></div>
+    </div>
+    <div class="panel history">
+     <h2>Content ideas</h2><p class="desc">A few ideas for your next PASI post.</p>
+     <div class="history-list"><span class="history-chip">🌱 Crop updates</span><span class="history-chip">🚜 Equipment</span><span class="history-chip">👩‍🌾 Team spotlight</span><span class="history-chip">🌎 Sustainability</span><span class="history-chip">📍 Community</span></div>
+    </div>
+   </section>
+  </div>
+ </main>
+ <footer>PASI Content Studio · Temporary browser prototype</footer>
+</section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ACCESS_CODE="k86bc";
+let imageUrl="",captions=[],current=0,count=0;
+function enter(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden"); }
+function checkLogin(e){if(e)e.preventDefault();if(!$("dashboard").classList.contains("hidden"))return;const entered=$("accessCode").value.trim().toLowerCase();if(entered===ACCESS_CODE){$("loginError").textContent="";enter()}else{$("loginError").textContent="That code didn't match. Please try again.";$("accessCode").select()}}
+$("loginForm").addEventListener("submit",checkLogin);
+$("loginForm").querySelector("button[type=submit]").addEventListener("click",checkLogin);
+$("logout").addEventListener("click",()=>{$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("accessCode").value="";});
+$("imageInput").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return; if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(f);$("preview").src=imageUrl;$("fileName").textContent=f.name;$("uploadPrompt").classList.add("hidden");$("previewWrap").classList.remove("hidden");});
+const hooks={
+professional:"At PASI, we're committed to supporting agriculture through hard work, care, and continuous improvement.",
+friendly:"We're glad to share a little of what we're working on at PASI. Thanks for being part of our agricultural community!",
+exciting:"There's always something growing at PASI! 🌱 We're excited to share this moment with you.",
+educational:"Every part of agriculture has a story. Here's a closer look at the work, people, and practices behind this moment.",
+promotional:"Discover more about PASI and the work we're proud to do in agriculture."
+};
+function makeCaption(i){
+const desc=$("imageDescription").value.trim(),details=$("details").value.trim(),tone=$("tone").value,cta=$("cta").value,platform=$("platform").value;
+const starts=["🌾 A closer look at life and work at PASI.","🌱 Growing forward, one day at a time.","🚜 Agriculture is built on dedication, teamwork, and care."];
+let text=starts[i]+"\n\n"+hooks[tone];
+if(desc)text+="\n\nIn this photo: "+desc+".";
+if(details)text+="\n\n"+details;
+if(i===1)text+="\n\nEvery season brings new opportunities to learn, grow, and keep moving forward.";
+if(i===2)text+="\n\nWe're proud to be part of the agricultural community.";
+if(cta)text+="\n\n"+cta;
+let hash=$("hashtags").value.trim()||"#PASI #Agriculture #Farming #GrowingTogether";
+text+="\n\n"+hash;
+if(platform==="LinkedIn")text=text.replace(/🌾|🌱|🚜/g,"");
+return text;
+}
+function show(){ $("output").value=captions[current];$("output").textContent=captions[current];$("output").setAttribute("contenteditable","true");$("output").style.whiteSpace="pre-wrap";$("outputActions").classList.remove("hidden");$("optionLabel").textContent="Option "+(current+1)+" of "+captions.length+" · Click the caption text to edit before copying."; }
+$("generate").addEventListener("click",()=>{
+if(!$("imageInput").files.length){$("output").textContent="Please upload an image first.";return}
+if(!$("imageDescription").value.trim()&&!$("details").value.trim()){$("output").textContent="Please add a short image description or company message so the caption has accurate context.";return}
+captions=[makeCaption(0),makeCaption(1),makeCaption(2)];current=0;count++;$("count").textContent=count;show();
+});
+$("next").addEventListener("click",()=>{if(!captions.length)return;current=(current+1)%captions.length;show()});
+$("copy").addEventListener("click",async()=>{const text=$("output").innerText;try{await navigator.clipboard.writeText(text);$("copy").textContent="✓ Copied!";setTimeout(()=>$("copy").textContent="Copy caption",1500)}catch(e){const r=document.createRange();r.selectNodeContents($("output"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Select and copy"}});
+})();
+</script>
+</body></html>
